@@ -1,0 +1,1041 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Maison Froment — Artisan Bakery</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  /* ============ TOKENS ============ */
+  :root{
+    --white:#FFFFFF;
+    --cream:#FFF8F0;
+    --beige:#F5EFE6;
+    --gold:#C8A96B;
+    --gold-light:#E0C896;
+    --bronze:#8B6B3D;
+    --charcoal:#1D1D1F;
+    --taupe:#6B5D4F;
+    --gold-soft: rgba(200,169,107,.16);
+    --gold-soft-2: rgba(200,169,107,.32);
+    --shadow-soft: 0 20px 60px rgba(29,29,31,.08);
+    --shadow-strong: 0 30px 80px rgba(29,29,31,.16);
+    --ease: cubic-bezier(.22,1,.36,1);
+    --nav-h: 84px;
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--white);
+    color:var(--charcoal);
+    font-family:'Plus Jakarta Sans', sans-serif;
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+  img,svg{display:block;max-width:100%;}
+  a{color:inherit;text-decoration:none;}
+  button{font-family:inherit;cursor:pointer;border:none;background:none;}
+  ul{list-style:none;}
+
+  h1,h2,h3,h4{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    letter-spacing:-0.01em;
+    color:var(--charcoal);
+    line-height:1.08;
+  }
+
+  .eyebrow{
+    font-family:'Fraunces', serif;
+    font-style:italic;
+    font-weight:400;
+    font-size:.95rem;
+    letter-spacing:.06em;
+    color:var(--bronze);
+    display:flex;
+    align-items:center;
+    gap:.6rem;
+    margin-bottom:1.1rem;
+  }
+  .eyebrow::before{
+    content:'';
+    width:28px;height:1px;
+    background:var(--gold);
+  }
+
+  .section{padding:8.5rem 8vw;}
+  @media (max-width:900px){.section{padding:6rem 6vw;}}
+  @media (max-width:600px){.section{padding:4.5rem 6vw;}}
+
+  .section-head{max-width:680px;margin-bottom:4rem;}
+  .section-head h2{font-size:clamp(2.1rem, 3.6vw, 3.2rem); margin-bottom:1.1rem;}
+  .section-head p{font-size:1.08rem; color:var(--taupe); line-height:1.7; max-width:540px;}
+  .section-head.center{margin-inline:auto;text-align:center;}
+  .section-head.center .eyebrow{justify-content:center;}
+  .section-head.center .eyebrow::before{display:none;}
+  .section-head.center p{margin-inline:auto;}
+
+  .bg-cream{background:var(--cream);}
+  .bg-beige{background:var(--beige);}
+  .bg-dark{background:var(--charcoal); color:var(--cream);}
+  .bg-dark h2, .bg-dark h3, .bg-dark h4{color:var(--white);}
+
+  /* ============ REVEAL ============ */
+  .reveal{opacity:0; transform:translateY(34px); transition:opacity 1s var(--ease), transform 1s var(--ease);}
+  .reveal.in-view{opacity:1; transform:translateY(0);}
+  .reveal-scale{opacity:0; transform:scale(.94); transition:opacity .9s var(--ease), transform .9s var(--ease);}
+  .reveal-scale.in-view{opacity:1; transform:scale(1);}
+  .stagger > *{transition-delay:calc(var(--i,0) * 90ms);}
+
+  /* ============ BUTTONS ============ */
+  .btn{
+    position:relative;
+    overflow:hidden;
+    display:inline-flex;
+    align-items:center;
+    gap:.6rem;
+    padding:1rem 2.1rem;
+    border-radius:100px;
+    font-size:.92rem;
+    font-weight:600;
+    letter-spacing:.02em;
+    transition:transform .5s var(--ease), box-shadow .5s var(--ease), background .4s, color .4s;
+  }
+  .btn-primary{background:var(--charcoal); color:var(--white);}
+  .btn-primary:hover{transform:translateY(-3px); box-shadow:var(--shadow-strong);}
+  .btn-outline{border:1.4px solid rgba(29,29,31,.22); color:var(--charcoal);}
+  .btn-outline:hover{border-color:var(--charcoal); transform:translateY(-3px);}
+  .bg-dark .btn-outline{border-color:rgba(255,248,240,.35); color:var(--cream);}
+  .bg-dark .btn-outline:hover{border-color:var(--gold);}
+  .ripple{
+    position:absolute; border-radius:50%; background:rgba(255,255,255,.5);
+    transform:scale(0); animation:rippleAnim .65s var(--ease);
+    pointer-events:none;
+  }
+  .btn-outline .ripple{background:rgba(29,29,31,.18);}
+  @keyframes rippleAnim{to{transform:scale(2.6); opacity:0;}}
+
+  /* ============ LOADING SCREEN ============ */
+  #loader{
+    position:fixed; inset:0; background:var(--cream);
+    display:flex; align-items:center; justify-content:center;
+    z-index:9999; transition:opacity .8s var(--ease), visibility .8s;
+  }
+  #loader.hide{opacity:0; visibility:hidden;}
+  .seal-wrap{display:flex; flex-direction:column; align-items:center; gap:1.4rem;}
+  .seal{width:88px; height:88px; transform:scale(.4) translateY(-40px); opacity:0; animation:sealDrop 1.1s var(--ease) .15s forwards, sealSettle 2.6s ease-in-out 1.3s infinite;}
+  @keyframes sealDrop{60%{transform:scale(1.12) translateY(0); opacity:1;} 100%{transform:scale(1) translateY(0); opacity:1;}}
+  @keyframes sealSettle{0%,100%{transform:translateY(0) rotate(0deg);} 50%{transform:translateY(-4px) rotate(2deg);}}
+  .loader-label{font-family:'Fraunces',serif; font-style:italic; font-size:.85rem; letter-spacing:.08em; color:var(--bronze); opacity:0; animation:fadeIn .8s ease 1s forwards;}
+  @keyframes fadeIn{to{opacity:1;}}
+
+  /* ============ PROGRESS BAR ============ */
+  #progress{position:fixed; top:0; left:0; height:3px; width:0%; background:linear-gradient(90deg,var(--gold),var(--bronze)); z-index:1001; transition:width .1s linear;}
+
+  /* ============ NAV ============ */
+  nav{
+    position:fixed; top:18px; left:50%; transform:translateX(-50%);
+    width:min(94vw, 1180px);
+    display:flex; align-items:center; justify-content:space-between;
+    padding:.85rem 1.6rem;
+    background:rgba(255,255,255,.55);
+    backdrop-filter:blur(18px) saturate(1.4);
+    -webkit-backdrop-filter:blur(18px) saturate(1.4);
+    border:1px solid rgba(255,255,255,.6);
+    border-radius:100px;
+    z-index:1000;
+    box-shadow:0 10px 40px rgba(29,29,31,.06);
+    transition:background .4s, box-shadow .4s, padding .4s;
+  }
+  nav.scrolled{background:rgba(255,255,255,.82); box-shadow:0 14px 50px rgba(29,29,31,.1);}
+  .logo{display:flex; align-items:center; gap:.6rem; font-family:'Fraunces',serif; font-weight:600; font-size:1.05rem; letter-spacing:.01em;}
+  .logo svg{width:26px; height:26px;}
+  .nav-links{display:flex; gap:1.9rem; align-items:center;}
+  .nav-links a{
+    position:relative; font-size:.88rem; font-weight:500; color:var(--taupe);
+    padding:.3rem 0; transition:color .35s;
+  }
+  .nav-links a::after{
+    content:''; position:absolute; left:0; bottom:-3px; height:1.5px; width:0;
+    background:var(--gold); transition:width .4s var(--ease);
+  }
+  .nav-links a:hover{color:var(--charcoal);}
+  .nav-links a.active{color:var(--charcoal);}
+  .nav-links a.active::after, .nav-links a:hover::after{width:100%;}
+  .nav-cta{padding:.65rem 1.4rem; font-size:.82rem;}
+  .nav-toggle{display:none; width:24px; height:18px; position:relative;}
+  .nav-toggle span{position:absolute; left:0; width:100%; height:1.6px; background:var(--charcoal); transition:transform .35s, opacity .35s;}
+  .nav-toggle span:nth-child(1){top:0;} .nav-toggle span:nth-child(2){top:8px;} .nav-toggle span:nth-child(3){top:16px;}
+  .nav-toggle.open span:nth-child(1){transform:translateY(8px) rotate(45deg);}
+  .nav-toggle.open span:nth-child(2){opacity:0;}
+  .nav-toggle.open span:nth-child(3){transform:translateY(-8px) rotate(-45deg);}
+
+  @media (max-width:880px){
+    .nav-links{
+      position:fixed; top:90px; right:3vw; left:3vw;
+      flex-direction:column; align-items:flex-start; gap:1.1rem;
+      background:rgba(255,255,255,.96); backdrop-filter:blur(20px);
+      border-radius:24px; padding:1.6rem 1.8rem;
+      box-shadow:var(--shadow-strong);
+      transform:translateY(-14px) scale(.97); opacity:0; visibility:hidden;
+      transition:transform .4s var(--ease), opacity .4s, visibility .4s;
+    }
+    .nav-links.open{transform:translateY(0) scale(1); opacity:1; visibility:visible;}
+    .nav-links a{font-size:1rem;}
+    .nav-cta{width:100%; justify-content:center;}
+    .nav-toggle{display:block;}
+  }
+
+  /* ============ HERO ============ */
+  .hero{
+    min-height:100vh; display:flex; align-items:center;
+    padding:calc(var(--nav-h) + 2rem) 8vw 4rem;
+    position:relative;
+    background:radial-gradient(ellipse 80% 60% at 80% 10%, var(--gold-soft), transparent 60%), var(--cream);
+    overflow:hidden;
+  }
+  .hero-grid{display:grid; grid-template-columns:1.05fr .95fr; gap:3rem; align-items:center; width:100%; max-width:1320px; margin-inline:auto;}
+  .hero-copy .eyebrow::before{display:none;}
+  .hero h1{font-size:clamp(2.6rem, 5.4vw, 4.6rem); margin-bottom:1.6rem;}
+  .hero h1 em{font-style:italic; color:var(--bronze); font-weight:500;}
+  .hero p{font-size:1.15rem; color:var(--taupe); max-width:480px; margin-bottom:2.4rem; line-height:1.7;}
+  .hero-ctas{display:flex; gap:1rem; flex-wrap:wrap;}
+  .hero-art{position:relative; aspect-ratio:4/4.6; border-radius:32px; overflow:hidden; box-shadow:var(--shadow-strong);}
+  .hero-art::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg, rgba(29,29,31,0) 55%, rgba(29,29,31,.45));}
+  .hero-photo{width:100%; height:100%; object-fit:cover; display:block;}
+  .hero-badge{
+    position:absolute; bottom:1.6rem; left:1.6rem; z-index:2;
+    display:flex; align-items:center; gap:.7rem;
+    background:rgba(255,248,240,.92); backdrop-filter:blur(6px);
+    padding:.7rem 1.1rem; border-radius:100px; box-shadow:var(--shadow-soft);
+  }
+  .hero-badge svg{width:20px; height:20px; color:var(--bronze);}
+  .hero-badge span{font-family:'Fraunces',serif; font-style:italic; font-size:.85rem; color:var(--charcoal);}
+  .scroll-cue{
+    position:absolute; bottom:2.2rem; left:50%; transform:translateX(-50%);
+    display:flex; flex-direction:column; align-items:center; gap:.5rem;
+    font-size:.72rem; letter-spacing:.12em; color:var(--taupe); text-transform:uppercase;
+  }
+  .scroll-cue .line{width:1px; height:34px; background:linear-gradient(var(--gold), transparent); animation:cueMove 1.8s ease-in-out infinite;}
+  @keyframes cueMove{0%,100%{transform:scaleY(1); opacity:.4;} 50%{transform:scaleY(1.3); opacity:1;}}
+
+  @media (max-width:900px){
+    .hero-grid{grid-template-columns:1fr; text-align:center;}
+    .hero-copy .eyebrow{justify-content:center;}
+    .hero p{margin-inline:auto;}
+    .hero-ctas{justify-content:center;}
+    .hero-art{max-width:320px; margin-inline:auto;}
+  }
+
+  /* ============ FEATURES ============ */
+  .feature-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:1.6rem;}
+  .feature-card{
+    background:var(--white); border-radius:22px; padding:2.4rem 1.8rem;
+    border:1px solid rgba(29,29,31,.06);
+    transition:transform .55s var(--ease), box-shadow .55s var(--ease), border-color .4s;
+  }
+  .feature-card:hover{transform:translateY(-8px); box-shadow:var(--shadow-soft); border-color:var(--gold-soft-2);}
+  .feature-icon{width:46px; height:46px; color:var(--bronze); margin-bottom:1.6rem; transition:transform .6s var(--ease);}
+  .feature-card:hover .feature-icon{transform:rotate(-6deg) scale(1.08);}
+  .feature-card h4{font-size:1.18rem; margin-bottom:.6rem;}
+  .feature-card p{font-size:.92rem; color:var(--taupe); line-height:1.6;}
+  @media (max-width:900px){.feature-grid{grid-template-columns:repeat(2,1fr);}}
+  @media (max-width:560px){.feature-grid{grid-template-columns:1fr;}}
+
+  /* ============ ABOUT ============ */
+  .about-grid{display:grid; grid-template-columns:.95fr 1.05fr; gap:4.5rem; align-items:center;}
+  .about-art{position:relative; aspect-ratio:4/5; border-radius:28px; background:var(--beige); overflow:hidden; display:flex; align-items:center; justify-content:center;}
+  .about-photo{width:100%; height:100%; object-fit:cover; display:block;}
+  .about-copy .eyebrow::before{display:none;}
+  .about-copy h2{font-size:clamp(2rem,3.4vw,2.9rem); margin-bottom:1.3rem;}
+  .about-copy p{color:var(--taupe); font-size:1.05rem; line-height:1.8; margin-bottom:1.2rem;}
+  .about-sign{font-family:'Fraunces',serif; font-style:italic; font-size:1.3rem; margin-top:1.6rem; color:var(--bronze);}
+  @media (max-width:900px){.about-grid{grid-template-columns:1fr; gap:2.5rem;} .about-art{max-width:380px; margin-inline:auto;}}
+
+  /* ============ COLLECTION ============ */
+  .collection-rail{display:flex; gap:1.6rem; overflow-x:auto; padding-bottom:1.5rem; scroll-snap-type:x mandatory; scrollbar-width:none;}
+  .collection-rail::-webkit-scrollbar{display:none;}
+  .product-card{
+    scroll-snap-align:start; flex:0 0 320px;
+    background:var(--white); border-radius:26px; overflow:hidden;
+    border:1px solid rgba(29,29,31,.06);
+    cursor:pointer;
+    transition:transform .6s var(--ease), box-shadow .6s var(--ease);
+  }
+  .product-card:hover{transform:translateY(-10px); box-shadow:var(--shadow-strong);}
+  .product-art{
+    aspect-ratio:4/3.4; overflow:hidden; position:relative;
+  }
+  .product-art img{width:100%; height:100%; object-fit:cover; display:block; transition:transform .8s var(--ease);}
+  .product-card:hover .product-art img{transform:scale(1.1) rotate(-1deg);}
+  .product-info{padding:1.5rem 1.6rem 1.8rem;}
+  .product-cat{font-size:.72rem; letter-spacing:.1em; text-transform:uppercase; color:var(--gold); font-weight:600; margin-bottom:.4rem;}
+  .product-info h3{font-size:1.25rem; margin-bottom:.4rem;}
+  .product-row{display:flex; justify-content:space-between; align-items:center; margin-top:.9rem;}
+  .product-price{font-family:'Fraunces',serif; font-style:italic; color:var(--bronze); font-size:1.05rem;}
+  .product-arrow{width:34px; height:34px; border-radius:50%; border:1.3px solid rgba(29,29,31,.16); display:flex; align-items:center; justify-content:center; transition:background .4s, border-color .4s, transform .4s;}
+  .product-card:hover .product-arrow{background:var(--charcoal); border-color:var(--charcoal); transform:rotate(45deg);}
+  .product-arrow svg{width:14px; height:14px; transition:stroke .4s;}
+  .product-card:hover .product-arrow svg{stroke:var(--white);}
+  .rail-hint{display:flex; justify-content:flex-end; align-items:center; gap:.6rem; margin-top:1rem; font-size:.8rem; color:var(--taupe);}
+
+  /* ============ MODAL ============ */
+  .modal-overlay{
+    position:fixed; inset:0; background:rgba(29,29,31,.55); backdrop-filter:blur(6px);
+    z-index:1100; display:flex; align-items:center; justify-content:center; padding:3vw;
+    opacity:0; visibility:hidden; transition:opacity .5s var(--ease), visibility .5s;
+  }
+  .modal-overlay.open{opacity:1; visibility:visible;}
+  .modal-box{
+    background:var(--white); border-radius:30px; width:min(940px,94vw); max-height:88vh; overflow:auto;
+    display:grid; grid-template-columns:1fr 1fr;
+    transform:scale(.92) translateY(20px); transition:transform .5s var(--ease);
+  }
+  .modal-overlay.open .modal-box{transform:scale(1) translateY(0);}
+  .modal-art{overflow:hidden;}
+  .modal-art img{width:100%; height:100%; object-fit:cover; display:block; min-height:280px;}
+  .modal-body{padding:3rem 2.8rem; position:relative;}
+  .modal-close{position:absolute; top:1.6rem; right:1.6rem; width:38px; height:38px; border-radius:50%; background:var(--beige); display:flex; align-items:center; justify-content:center; transition:background .3s, transform .3s;}
+  .modal-close:hover{background:var(--gold-soft-2); transform:rotate(90deg);}
+  .modal-close svg{width:14px; height:14px;}
+  .modal-cat{font-size:.72rem; letter-spacing:.1em; text-transform:uppercase; color:var(--gold); font-weight:600;}
+  .modal-body h3{font-size:1.9rem; margin:.5rem 0 1rem;}
+  .modal-body p{color:var(--taupe); line-height:1.75; margin-bottom:1rem; font-size:.98rem;}
+  .modal-sub{font-weight:700; font-size:.82rem; letter-spacing:.04em; text-transform:uppercase; color:var(--charcoal); margin:1.5rem 0 .6rem;}
+  .modal-tags{display:flex; flex-wrap:wrap; gap:.5rem;}
+  .modal-tags span{background:var(--beige); padding:.4rem .9rem; border-radius:100px; font-size:.8rem; color:var(--taupe);}
+  .modal-price-row{display:flex; justify-content:space-between; align-items:center; margin-top:1.8rem; padding-top:1.6rem; border-top:1px solid rgba(29,29,31,.08);}
+  .modal-price{font-family:'Fraunces',serif; font-style:italic; font-size:1.7rem; color:var(--bronze);}
+  @media (max-width:760px){.modal-box{grid-template-columns:1fr;} .modal-art{padding:2rem;}}
+
+  /* ============ GALLERY ============ */
+  .gallery-grid{display:grid; grid-template-columns:repeat(4,1fr); grid-auto-rows:170px; gap:1.1rem;}
+  .gallery-item{
+    position:relative; border-radius:20px; overflow:hidden; cursor:pointer;
+  }
+  .gallery-item.tall{grid-row:span 2;}
+  .gallery-item.wide{grid-column:span 2;}
+  .gallery-item img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; transition:transform .9s var(--ease);}
+  .gallery-item:hover img{transform:scale(1.12) rotate(1deg);}
+  .gallery-overlay{
+    position:absolute; inset:0; background:linear-gradient(180deg, transparent 40%, rgba(29,29,31,.78));
+    display:flex; align-items:flex-end; padding:1.2rem; opacity:0; transition:opacity .5s var(--ease);
+  }
+  .gallery-item:hover .gallery-overlay{opacity:1;}
+  .gallery-overlay span{color:var(--white); font-size:.88rem; font-weight:600; letter-spacing:.01em;}
+  @media (max-width:900px){.gallery-grid{grid-template-columns:repeat(2,1fr);} .gallery-item.wide{grid-column:span 2;}}
+  @media (max-width:560px){.gallery-grid{grid-template-columns:1fr 1fr; grid-auto-rows:130px;}}
+
+  /* ============ TIMELINE ============ */
+  .timeline-wrap{position:relative;}
+  .timeline-line-svg{position:absolute; top:26px; left:0; width:100%; height:4px;}
+  .timeline-line-bg{stroke:rgba(29,29,31,.1); stroke-width:2;}
+  .timeline-line-fg{stroke:var(--gold); stroke-width:2; stroke-dasharray:1000; stroke-dashoffset:1000; transition:stroke-dashoffset 1.8s var(--ease);}
+  .timeline-line-fg.drawn{stroke-dashoffset:0;}
+  .timeline-grid{display:grid; grid-template-columns:repeat(5,1fr); gap:1.6rem; position:relative;}
+  .timeline-step{text-align:left;}
+  .timeline-num{
+    width:54px; height:54px; border-radius:50%; background:var(--white); border:1.6px solid var(--gold);
+    display:flex; align-items:center; justify-content:center; font-family:'Fraunces',serif; font-style:italic;
+    color:var(--bronze); font-size:1.1rem; margin-bottom:1.4rem; position:relative; z-index:2;
+    transition:background .4s, color .4s;
+  }
+  .timeline-step.active .timeline-num{background:var(--gold); color:var(--white);}
+  .timeline-step h4{font-size:1.05rem; margin-bottom:.5rem;}
+  .timeline-step p{font-size:.88rem; color:var(--taupe); line-height:1.6;}
+  @media (max-width:900px){.timeline-grid{grid-template-columns:1fr; gap:2.2rem;} .timeline-line-svg{display:none;}}
+
+  /* ============ STATS ============ */
+  .stats-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:2rem; text-align:center;}
+  .stat-num{font-family:'Fraunces',serif; font-weight:600; font-size:clamp(2.4rem,5vw,3.6rem); color:var(--white);}
+  .stat-num .gold{color:var(--gold);}
+  .stat-label{font-size:.85rem; letter-spacing:.04em; color:rgba(255,248,240,.65); margin-top:.6rem; text-transform:uppercase;}
+  @media (max-width:760px){.stats-grid{grid-template-columns:repeat(2,1fr); gap:2.6rem;}}
+
+  /* ============ TESTIMONIALS ============ */
+  .testi-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:1.4rem;}
+  .testi-card{
+    background:var(--white); border:1px solid rgba(29,29,31,.07); border-radius:22px; padding:2rem 1.7rem;
+    transition:transform .55s var(--ease), box-shadow .55s var(--ease);
+  }
+  .testi-card:hover{transform:translateY(-6px) scale(1.01); box-shadow:var(--shadow-soft);}
+  .testi-stars{display:flex; gap:.2rem; color:var(--gold); margin-bottom:1rem;}
+  .testi-stars svg{width:14px; height:14px;}
+  .testi-quote{font-size:.94rem; color:var(--charcoal); line-height:1.65; margin-bottom:1.4rem;}
+  .testi-person{display:flex; align-items:center; gap:.8rem;}
+  .testi-avatar{
+    width:42px; height:42px; border-radius:50%; background:var(--gold-soft);
+    display:flex; align-items:center; justify-content:center; font-family:'Fraunces',serif; font-style:italic;
+    color:var(--bronze); font-size:.95rem; border:1px solid var(--gold-soft-2);
+  }
+  .testi-name{font-size:.88rem; font-weight:700;}
+  .testi-role{font-size:.78rem; color:var(--taupe);}
+  @media (max-width:900px){.testi-grid{grid-template-columns:1fr 1fr;}}
+  @media (max-width:560px){.testi-grid{grid-template-columns:1fr;}}
+
+  /* ============ EXPERIENCE ============ */
+  .exp-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:1.5rem;}
+  .exp-card{
+    background:var(--beige); border-radius:24px; padding:2.2rem;
+    transition:background .5s, transform .55s var(--ease);
+    position:relative; overflow:hidden;
+  }
+  .exp-card:hover{background:var(--charcoal); transform:translateY(-6px);}
+  .exp-card:hover h4, .exp-card:hover p{color:var(--cream);}
+  .exp-icon{width:42px; height:42px; color:var(--bronze); margin-bottom:1.4rem; transition:color .5s;}
+  .exp-card:hover .exp-icon{color:var(--gold);}
+  .exp-card h4{font-size:1.15rem; margin-bottom:.5rem; transition:color .5s;}
+  .exp-card p{font-size:.9rem; color:var(--taupe); line-height:1.6; transition:color .5s;}
+  @media (max-width:900px){.exp-grid{grid-template-columns:1fr 1fr;}}
+  @media (max-width:560px){.exp-grid{grid-template-columns:1fr;}}
+
+  /* ============ CONTACT ============ */
+  .contact-grid{display:grid; grid-template-columns:1fr 1fr; gap:3.5rem;}
+  .contact-list{margin-top:2rem; display:flex; flex-direction:column; gap:1.6rem;}
+  .contact-item{display:flex; gap:1rem; align-items:flex-start;}
+  .contact-icon{width:22px; height:22px; color:var(--bronze); flex:0 0 auto; margin-top:.15rem;}
+  .contact-item h5{font-size:.78rem; text-transform:uppercase; letter-spacing:.06em; color:var(--taupe); margin-bottom:.3rem; font-weight:600; font-family:'Plus Jakarta Sans',sans-serif;}
+  .contact-item p{font-size:1rem; color:var(--charcoal);}
+  .map-frame{border-radius:24px; overflow:hidden; height:100%; min-height:380px; border:1px solid rgba(29,29,31,.08); filter:saturate(.85);}
+  .map-frame iframe{width:100%; height:100%; min-height:380px; border:0;}
+  @media (max-width:900px){.contact-grid{grid-template-columns:1fr;} .map-frame{min-height:300px;}}
+
+  /* ============ FOOTER ============ */
+  footer{background:var(--charcoal); color:rgba(255,248,240,.7); padding:5rem 8vw 2rem;}
+  .footer-top{display:grid; grid-template-columns:1.3fr 1fr 1fr 1.1fr; gap:3rem; padding-bottom:3.5rem; border-bottom:1px solid rgba(255,248,240,.12);}
+  .footer-logo{display:flex; align-items:center; gap:.7rem; color:var(--white); font-family:'Fraunces',serif; font-size:1.2rem; font-weight:600; margin-bottom:1.1rem;}
+  .footer-logo svg{width:30px; height:30px;}
+  .footer-top p{font-size:.92rem; line-height:1.7; max-width:280px;}
+  .footer-col h5{color:var(--white); font-size:.82rem; letter-spacing:.06em; text-transform:uppercase; margin-bottom:1.2rem; font-weight:600;}
+  .footer-col ul{display:flex; flex-direction:column; gap:.7rem;}
+  .footer-col a{font-size:.92rem; transition:color .3s;}
+  .footer-col a:hover{color:var(--gold);}
+  .news-form{display:flex; gap:.5rem; margin-top:1rem; border-bottom:1px solid rgba(255,248,240,.3); padding-bottom:.6rem;}
+  .news-form input{background:none; border:none; color:var(--white); font-family:inherit; font-size:.92rem; flex:1; outline:none;}
+  .news-form input::placeholder{color:rgba(255,248,240,.45);}
+  .news-form button{color:var(--gold); font-weight:600; font-size:.85rem; white-space:nowrap;}
+  .news-msg{font-size:.8rem; color:var(--gold); margin-top:.7rem; opacity:0; transition:opacity .4s;}
+  .news-msg.show{opacity:1;}
+  .social-row{display:flex; gap:.8rem; margin-top:1.3rem;}
+  .social-row a{width:38px; height:38px; border-radius:50%; border:1px solid rgba(255,248,240,.25); display:flex; align-items:center; justify-content:center; transition:background .35s, border-color .35s, transform .35s;}
+  .social-row a:hover{background:var(--gold); border-color:var(--gold); transform:translateY(-3px);}
+  .social-row svg{width:16px; height:16px;}
+  .footer-bottom{display:flex; justify-content:space-between; align-items:center; padding-top:2rem; font-size:.8rem; flex-wrap:wrap; gap:1rem;}
+  @media (max-width:900px){.footer-top{grid-template-columns:1fr 1fr; gap:2.4rem;}}
+  @media (max-width:560px){.footer-top{grid-template-columns:1fr;}}
+
+  /* ============ MISC ============ */
+  .divider-seal{display:flex; justify-content:center; padding:1.2rem 0;}
+  .divider-seal svg{width:34px; height:34px; opacity:.5;}
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:.001ms !important; animation-iteration-count:1 !important; transition-duration:.001ms !important; scroll-behavior:auto !important;}
+  }
+</style>
+</head>
+<body>
+
+<!-- LOADER -->
+<div id="loader">
+  <div class="seal-wrap">
+    <svg class="seal" viewBox="0 0 60 60" fill="none">
+      <circle cx="30" cy="30" r="27" stroke="#C8A96B" stroke-width="1.6"/>
+      <circle cx="30" cy="30" r="21" stroke="#C8A96B" stroke-width="1"/>
+      <path d="M30 16 L30 44 M22 22 Q30 18 38 22 M22 30 Q30 26 38 30 M22 38 Q30 34 38 38" stroke="#8B6B3D" stroke-width="1.3" stroke-linecap="round"/>
+    </svg>
+    <div class="loader-label">Maison Froment</div>
+  </div>
+</div>
+
+<div id="progress"></div>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#home" class="logo">
+    <svg viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="14" stroke="#C8A96B" stroke-width="1.4"/><path d="M16 8v16M11 12c3-2 7-2 10 0M11 17c3-2 7-2 10 0M11 22c3-2 7-2 10 0" stroke="#8B6B3D" stroke-width="1.2" stroke-linecap="round"/></svg>
+    Maison Froment
+  </a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#home" class="nav-link active">Home</a></li>
+    <li><a href="#about" class="nav-link">About</a></li>
+    <li><a href="#collection" class="nav-link">Collection</a></li>
+    <li><a href="#experience" class="nav-link">Experience</a></li>
+    <li><a href="#gallery" class="nav-link">Gallery</a></li>
+    <li><a href="#testimonials" class="nav-link">Testimonials</a></li>
+    <li><a href="#contact" class="nav-link btn btn-primary nav-cta">Contact</a></li>
+  </ul>
+  <button class="nav-toggle" id="navToggle" aria-label="Menu"><span></span><span></span><span></span></button>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-grid">
+    <div class="hero-copy reveal">
+      <p class="eyebrow">Est. 1998 · Brooklyn Heights</p>
+      <h1>Crafted Every Morning.<br><em>Perfected</em> Every Day.</h1>
+      <p>Artisan breads, handcrafted pastries, and unforgettable flavors baked fresh with passion — using nothing but time, technique, and the finest ingredients we can find.</p>
+      <div class="hero-ctas">
+        <a href="#collection" class="btn btn-primary rippler">Explore Collection</a>
+        <a href="#contact" class="btn btn-outline rippler">Visit Our Bakery</a>
+      </div>
+    </div>
+    <div class="hero-art reveal-scale">
+      <img class="hero-photo" src="https://images.pexels.com/photos/30567743/pexels-photo-30567743.jpeg?auto=compress&cs=tinysrgb&w=1400" alt="Freshly baked artisan sourdough loaf on a rustic wooden board">
+      <div class="hero-badge">
+        <svg viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="14" stroke="currentColor" stroke-width="1.4"/><path d="M16 8v16M11 12c3-2 7-2 10 0M11 17c3-2 7-2 10 0M11 22c3-2 7-2 10 0" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+        <span>Baked this morning</span>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-cue"><span>Scroll</span><div class="line"></div></div>
+</section>
+
+<!-- FEATURES -->
+<section class="section" id="features">
+  <div class="section-head center reveal" style="margin-bottom:3.2rem;">
+    <p class="eyebrow">Why Maison Froment</p>
+    <h2>The Details Behind Every Loaf</h2>
+  </div>
+  <div class="feature-grid stagger" id="featureGrid"></div>
+</section>
+
+<!-- ABOUT -->
+<section class="section bg-cream" id="about">
+  <div class="about-grid">
+    <div class="about-art reveal-scale">
+      <img class="about-photo" src="https://images.pexels.com/photos/7447297/pexels-photo-7447297.jpeg?auto=compress&cs=tinysrgb&w=1100" alt="A baker kneading dough by hand on a floured surface">
+    </div>
+    <div class="about-copy reveal">
+      <p class="eyebrow">Our Story</p>
+      <h2>Three Generations, One Oven</h2>
+      <p>Maison Froment began in a single rented kitchen with one stone oven and a recipe passed down from a grandmother who never measured anything by the cup — only by feel.</p>
+      <p>Today we still bake the way she taught us: slow fermentation, hand-shaping, and an unwillingness to rush what shouldn't be rushed. Every loaf that leaves our ovens carries that same patience.</p>
+      <p>We source flour from family-run mills, butter from small dairies, and chocolate from growers we've known for years — because the best bakery in the world still starts with the best ingredients.</p>
+      <p class="about-sign">— The Froment Family</p>
+    </div>
+  </div>
+</section>
+
+<!-- COLLECTION -->
+<section class="section" id="collection">
+  <div class="section-head reveal">
+    <p class="eyebrow">Signature Collection</p>
+    <h2>Made to Be the Best Part of Your Day</h2>
+    <p>Five categories. One standard. Everything baked fresh, every single morning.</p>
+  </div>
+  <div class="collection-rail" id="collectionRail"></div>
+  <div class="rail-hint">
+    <span>Drag or scroll to explore</span>
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="#6B5D4F" stroke-width="1.5" stroke-linecap="round"/></svg>
+  </div>
+</section>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal-box" id="modalBox"></div>
+</div>
+
+<!-- GALLERY -->
+<section class="section bg-beige" id="gallery">
+  <div class="section-head reveal">
+    <p class="eyebrow">Gallery</p>
+    <h2>Inside the Bakery</h2>
+  </div>
+  <div class="gallery-grid" id="galleryGrid"></div>
+</section>
+
+<div class="divider-seal reveal">
+  <svg viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="17" stroke="#C8A96B" stroke-width="1.2"/><path d="M20 11v18M14 15c4-2.5 8-2.5 12 0M14 20c4-2.5 8-2.5 12 0M14 25c4-2.5 8-2.5 12 0" stroke="#8B6B3D" stroke-width="1"/></svg>
+</div>
+
+<!-- TIMELINE -->
+<section class="section" id="craft">
+  <div class="section-head center reveal">
+    <p class="eyebrow">Our Process</p>
+    <h2>Craftsmanship, Step by Step</h2>
+  </div>
+  <div class="timeline-wrap">
+    <svg class="timeline-line-svg" preserveAspectRatio="none" viewBox="0 0 1000 4">
+      <line x1="0" y1="2" x2="1000" y2="2" class="timeline-line-bg"/>
+      <line x1="0" y1="2" x2="1000" y2="2" class="timeline-line-fg" id="timelineFg" pathLength="1000"/>
+    </svg>
+    <div class="timeline-grid" id="timelineGrid"></div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="section bg-dark" id="stats">
+  <div class="stats-grid" id="statsGrid"></div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="section" id="testimonials">
+  <div class="section-head center reveal">
+    <p class="eyebrow">Testimonials</p>
+    <h2>What Our Guests Say</h2>
+  </div>
+  <div class="testi-grid stagger" id="testiGrid"></div>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="section bg-cream" id="experience">
+  <div class="section-head reveal">
+    <p class="eyebrow">Beyond the Counter</p>
+    <h2>Experiences We Craft</h2>
+    <p>From quiet wedding mornings to coffee that starts every meeting right — we bring the same care to every order.</p>
+  </div>
+  <div class="exp-grid stagger" id="expGrid"></div>
+</section>
+
+<!-- CONTACT -->
+<section class="section" id="contact">
+  <div class="contact-grid">
+    <div class="reveal">
+      <p class="eyebrow">Visit Us</p>
+      <h2 style="font-size:clamp(2rem,3.4vw,2.8rem); margin-bottom:.5rem;">Come Say Hello</h2>
+      <p style="color:var(--taupe); font-size:1.02rem; max-width:420px;">Stop by for fresh pastries, slow mornings, and the best coffee in the neighborhood.</p>
+      <div class="contact-list" id="contactList"></div>
+    </div>
+    <div class="map-frame reveal-scale">
+      <iframe src="https://maps.google.com/maps?q=14%20Montague%20Street%2C%20Brooklyn%2C%20NY%2011201&t=&z=14&ie=UTF8&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Maison Froment location"></iframe>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div>
+      <div class="footer-logo">
+        <svg viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="14" stroke="#C8A96B" stroke-width="1.4"/><path d="M16 8v16M11 12c3-2 7-2 10 0M11 17c3-2 7-2 10 0M11 22c3-2 7-2 10 0" stroke="#C8A96B" stroke-width="1.2" stroke-linecap="round"/></svg>
+        Maison Froment
+      </div>
+      <p>Slow-fermented breads and handcrafted pastries, baked fresh in Brooklyn Heights every single morning since 1998.</p>
+      <div class="social-row" id="socialRow"></div>
+    </div>
+    <div class="footer-col">
+      <h5>Explore</h5>
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#collection">Collection</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#experience">Experience</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Visit</h5>
+      <ul>
+        <li><a href="#contact">Find Us</a></li>
+        <li><a href="#testimonials">Reviews</a></li>
+        <li><a href="#contact">Working Hours</a></li>
+        <li><a href="#contact">Catering</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Stay Fresh</h5>
+      <p style="font-size:.86rem; line-height:1.6;">New flavors, first.</p>
+      <form class="news-form" id="newsForm">
+        <input type="email" placeholder="Your email" required>
+        <button type="submit">Join →</button>
+      </form>
+      <div class="news-msg" id="newsMsg">You're on the list — welcome.</div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Maison Froment. All rights reserved.</span>
+    <span>Baked with patience in Brooklyn Heights.</span>
+  </div>
+</footer>
+
+<script>
+/* ============================================================
+   ICON LIBRARY — thin-line custom SVG, no emoji / icon fonts
+   ============================================================ */
+const ICON = (paths, vb='0 0 48 48') => `<svg viewBox="${vb}" fill="none" xmlns="http://www.w3.org/2000/svg">${paths}</svg>`;
+const S = 'stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"';
+
+const icons = {
+  sunOven: ICON(`<path d="M24 6v6" ${S}/><path d="M12 12l4 4" ${S}/><path d="M36 12l-4 4" ${S}/><rect x="9" y="20" width="30" height="20" rx="3" ${S}/><path d="M9 28h30" ${S}/><circle cx="24" cy="34" r="2.4" ${S}/>`),
+  wheat: ICON(`<path d="M24 10v28" ${S}/><path d="M24 14c-3 0-5-2-5-5M24 14c3 0 5-2 5-5" ${S}/><path d="M24 20c-3.5 0-6-2.2-6-5.6M24 20c3.5 0 6-2.2 6-5.6" ${S}/><path d="M24 26c-4 0-7-2.4-7-6.4M24 26c4 0 7-2.4 7-6.4" ${S}/><path d="M19 38c0-4 2.2-7 5-9" ${S}/>`),
+  handDough: ICON(`<circle cx="24" cy="20" r="9" ${S}/><path d="M11 39c1-6 6-10 13-10s12 4 13 10" ${S}/><path d="M19 18c1.5-1.5 3-1.5 5 0M24 18c1.5-1.5 3-1.5 5 0" ${S}/>`),
+  ribbon: ICON(`<circle cx="24" cy="18" r="10" ${S}/><path d="M24 13l1.8 3.8 4.2.5-3 3 .8 4.1L24 22.4l-3.8 2-.8-4.1-3-3 4.2-.5L24 13Z" ${S}/><path d="M18 26l-4 14 6-3 4 5 4-5 6 3-4-14" ${S}/>`),
+  bread: ICON(`<path d="M9 26c0-9 6.7-15 15-15s15 6 15 15c0 5-6.7 8-15 8s-15-3-15-8Z" ${S}/><path d="M16 19c2 2 14 2 16 0" ${S}/><path d="M14 25c2.5 2.5 19.5 2.5 22 0" ${S}/>`),
+  croissant: ICON(`<path d="M8 30C8 18 30 8 40 16c-4-1-9 1-11 5 4 0 7 3 7 7-3-2-7-2-9 0 3 1 5 4 4 7-2-3-6-4-9-3 1 3 0 6-3 7-9 2-13-2-11-9Z" ${S}/>`),
+  cake: ICON(`<rect x="10" y="26" width="28" height="13" rx="2" ${S}/><rect x="14" y="18" width="20" height="8" rx="2" ${S}/><path d="M24 18v-5" ${S}/><path d="M20 13c0-2 1.8-2 1.8-4S20 6 20 6M28 13c0-2 1.8-2 1.8-4S28 6 28 6" ${S}/>`),
+  pastryBox: ICON(`<rect x="9" y="18" width="30" height="20" rx="3" ${S}/><path d="M9 25h30" ${S}/><circle cx="18" cy="14" r="3.4" ${S}/><circle cx="30" cy="14" r="3.4" ${S}/><path d="M18 17.4V18M30 17.4V18" ${S}/>`),
+  coffee: ICON(`<path d="M12 18h20v10a10 10 0 0 1-20 0V18Z" ${S}/><path d="M32 20h3a4 4 0 0 1 0 8h-3" ${S}/><path d="M17 10c0 1.5 1.4 1.5 1.4 3S17 14.5 17 16M24 10c0 1.5 1.4 1.5 1.4 3S24 14.5 24 16" ${S}/><path d="M8 40h28" ${S}/>`),
+  briefcase: ICON(`<rect x="8" y="17" width="32" height="20" rx="3" ${S}/><path d="M18 17v-3a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v3" ${S}/><path d="M8 26h32" ${S}/>`),
+  wandDessert: ICON(`<path d="M16 32l16-16" ${S}/><path d="M30 8l1.6 3.4L35 13l-3.4 1.6L30 18l-1.6-3.4L25 13l3.4-1.6L30 8Z" ${S}/><circle cx="14" cy="35" r="3" ${S}/>`),
+  cloche: ICON(`<path d="M8 32a16 8 0 0 1 32 0Z" ${S}/><path d="M6 32h36" ${S}/><circle cx="24" cy="14" r="2" ${S}/><path d="M24 16v6" ${S}/>`),
+  gift: ICON(`<rect x="9" y="19" width="30" height="20" rx="2" ${S}/><path d="M9 26h30" ${S}/><path d="M24 19v20" ${S}/><path d="M24 19c0-4-3-7-7-7-2 0-3 1.5-3 3.5S16 19 19 19M24 19c0-4 3-7 7-7 2 0 3 1.5 3 3.5S32 19 29 19" ${S}/>`),
+  pin: ICON(`<path d="M24 40s12-11.5 12-20a12 12 0 1 0-24 0c0 8.5 12 20 12 20Z" ${S}/><circle cx="24" cy="20" r="4" ${S}/>`),
+  phone: ICON(`<path d="M14 9h6l3 8-4 3c2 5 5 8 10 10l3-4 8 3v6c0 2-2 4-4 4C22 39 9 26 9 13c0-2 2-4 4-4Z" ${S}/>`),
+  mail: ICON(`<rect x="7" y="13" width="34" height="22" rx="3" ${S}/><path d="M9 16l15 12 15-12" ${S}/>`),
+  clock: ICON(`<circle cx="24" cy="24" r="15" ${S}/><path d="M24 16v8l6 4" ${S}/>`),
+  star: ICON(`<path d="M9 4l1.6 3.4L14 8l-3.4 1.6L9 13l-1.6-3.4L4 8l3.4-1.6L9 4Z" fill="currentColor" stroke="none"/>`,'0 0 18 18'),
+  arrowDiag: ICON(`<path d="M7 17L17 7M9 7h8v8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>`,'0 0 24 24'),
+  close: ICON(`<path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>`,'0 0 24 24'),
+  insta: ICON(`<rect x="5" y="5" width="18" height="18" rx="6" ${S}/><circle cx="14" cy="14" r="4.4" ${S}/><circle cx="19" cy="9" r="1" fill="currentColor" stroke="none"/>`,'0 0 28 28'),
+  pinterest: ICON(`<circle cx="14" cy="14" r="11" ${S}/><path d="M11 22c1-4 1.6-7.5 2.4-11 .5-2 3.6-2.6 5-1 1.2 1.4.8 4-.4 6.2-1 1.8.3 3.3 2 2.7 2.6-.9 3.6-4 3-7-.7-3.6-4.4-5.6-8-4.8-3.8.8-6 4.3-5.2 7.8" ${S}/>`,'0 0 28 28'),
+  mailIcon: ICON(`<rect x="4" y="7" width="20" height="14" rx="3" ${S}/><path d="M5 9l9 7 9-7" ${S}/>`,'0 0 28 28'),
+};
+
+/* ============================================================
+   CONTENT DATA
+   ============================================================ */
+const features = [
+  {icon:'sunOven', title:'Fresh Daily Baking', desc:'Every loaf, pastry, and cake leaves our ovens the same morning it\'s sold — never frozen, never rushed.'},
+  {icon:'wheat', title:'Premium Ingredients', desc:'Stone-milled flour, cultured butter, and single-origin chocolate sourced from growers we know by name.'},
+  {icon:'handDough', title:'Handmade Recipes', desc:'No machines shape our dough. Every fold, score, and twist is done by hand, the way it\'s always been.'},
+  {icon:'ribbon', title:'Award-Winning Quality', desc:'Recognized by the city\'s culinary guild for three years running, and counting.'},
+];
+
+const products = [
+  {cat:'Artisan Bread', name:'Heritage Sourdough', price:'$9', icon:'bread',
+   image:'https://images.pexels.com/photos/30888597/pexels-photo-30888597.jpeg?auto=compress&cs=tinysrgb&w=900',
+   story:'Our flagship loaf, leavened for 36 hours with a starter that\'s been alive since 1998. Dark, blistered crust; open, tangy crumb.',
+   tags:['36-hour ferment','Stone-milled flour','Hand-scored'], ingredients:'Organic wheat flour, water, wild starter, sea salt.'},
+  {cat:'Croissant Collection', name:'Parisian Croissant Box', price:'$24', icon:'croissant',
+   image:'https://images.pexels.com/photos/30853716/pexels-photo-30853716.jpeg?auto=compress&cs=tinysrgb&w=900',
+   story:'Eighteen layers of cultured butter and dough, laminated by hand over three days for a shatter-crisp finish.',
+   tags:['18 butter layers','3-day lamination','Box of 6'], ingredients:'Flour, cultured butter, milk, yeast, sea salt.'},
+  {cat:'Signature Cakes', name:'Château Chocolate Cake', price:'$58', icon:'cake',
+   image:'https://images.pexels.com/photos/30873820/pexels-photo-30873820.jpeg?auto=compress&cs=tinysrgb&w=900',
+   story:'Dark chocolate sponge, espresso ganache, and a mirror glaze finished entirely by hand in our pastry kitchen.',
+   tags:['Single-origin cacao','Serves 8–10','Made to order'], ingredients:'Dark chocolate, butter, eggs, espresso, cane sugar.'},
+  {cat:'Gourmet Pastries', name:'Gourmet Pastry Coffret', price:'$32', icon:'pastryBox',
+   image:'https://images.pexels.com/photos/31101247/pexels-photo-31101247.jpeg?auto=compress&cs=tinysrgb&w=900',
+   story:'A curated box of our weekly rotating pastries — from brown-butter financiers to seasonal fruit tarts.',
+   tags:['Rotates weekly','Box of 8','Gift-ready'], ingredients:'Varies by selection — ask our counter team for today\'s lineup.'},
+  {cat:'Coffee Selection', name:'Single-Origin Pour', price:'$6', icon:'coffee',
+   image:'https://images.pexels.com/photos/31570984/pexels-photo-31570984.jpeg?auto=compress&cs=tinysrgb&w=900',
+   story:'Slow-roasted beans from a small farm in Huila, brewed fresh by the cup and best paired with anything warm from our case.',
+   tags:['Single-origin','Brewed to order','Oat milk available'], ingredients:'100% arabica beans, filtered water.'},
+];
+
+const galleryItems = [
+  {image:'https://images.pexels.com/photos/30767846/pexels-photo-30767846.jpeg?auto=compress&cs=tinysrgb&w=800', label:'Morning Bake', cls:'tall'},
+  {image:'https://images.pexels.com/photos/30567748/pexels-photo-30567748.jpeg?auto=compress&cs=tinysrgb&w=800', label:'Fresh Off the Bench', cls:''},
+  {image:'https://images.pexels.com/photos/19288569/pexels-photo-19288569.jpeg?auto=compress&cs=tinysrgb&w=1100', label:'Lamination Room', cls:'wide'},
+  {image:'https://images.pexels.com/photos/29380152/pexels-photo-29380152.jpeg?auto=compress&cs=tinysrgb&w=800', label:'Pastry Atelier', cls:''},
+  {image:'https://images.pexels.com/photos/5947608/pexels-photo-5947608.jpeg?auto=compress&cs=tinysrgb&w=800', label:'Hand-Shaped, Always', cls:'tall'},
+  {image:'https://images.pexels.com/photos/13760716/pexels-photo-13760716.jpeg?auto=compress&cs=tinysrgb&w=1100', label:'The Display Case', cls:'wide'},
+];
+
+const timeline = [
+  {title:'Ingredient Selection', desc:'We taste, test, and trace every ingredient back to its source before it enters our kitchen.'},
+  {title:'Dough Preparation', desc:'Long, cold fermentation develops flavor that no shortcut can replicate.'},
+  {title:'Artisan Crafting', desc:'Every shape, fold, and score is done entirely by hand.'},
+  {title:'Baking Process', desc:'Stone-deck ovens bring out the deep color and crackling crust we\'re known for.'},
+  {title:'Fresh Presentation', desc:'From oven to counter in minutes — never held, never reheated.'},
+];
+
+const stats = [
+  {value:25, suffix:'+', label:'Years Experience'},
+  {value:50, suffix:'K+', label:'Happy Customers'},
+  {value:100, suffix:'+', label:'Fresh Bakes Daily'},
+  {value:4.9, suffix:'★', label:'Customer Rating', decimal:true},
+];
+
+const testimonials = [
+  {name:'Eleanor M.', role:'Weekly Regular', quote:'The sourdough alone is worth the trip — but it\'s the little things, like remembering my order, that keep me coming back.'},
+  {name:'James K.', role:'Wedding Client', quote:'Our wedding cake was the most talked-about part of the reception. Genuinely the best cake any of our guests had tasted.'},
+  {name:'Sophia R.', role:'Corporate Events', quote:'We order pastry boxes for every client meeting now. Consistently excellent, and it always makes a great first impression.'},
+  {name:'Daniel P.', role:'First-time Visitor', quote:'Walked in for a coffee, left with a box of croissants and a standing Saturday morning tradition.'},
+];
+
+const experience = [
+  {icon:'cake', title:'Wedding Cakes', desc:'Tasting sessions, custom design, and delivery — handled from first sketch to final slice.'},
+  {icon:'briefcase', title:'Corporate Orders', desc:'Pastry boxes and coffee service for meetings, launches, and client gifts.'},
+  {icon:'wandDessert', title:'Custom Desserts', desc:'Tell us the occasion; we\'ll design something nobody else will be serving.'},
+  {icon:'cloche', title:'Catering', desc:'Full dessert and bread service for events of any size, plated or boxed.'},
+  {icon:'coffee', title:'Coffee Bar', desc:'A mobile espresso bar for your event, staffed by our own baristas.'},
+  {icon:'gift', title:'Gift Boxes', desc:'Curated, ribbon-tied boxes — shipped nationwide or ready for same-day pickup.'},
+];
+
+const contactInfo = [
+  {icon:'pin', label:'Address', value:'14 Montague Street, Brooklyn, NY 11201'},
+  {icon:'phone', label:'Phone', value:'(718) 555-0192'},
+  {icon:'mail', label:'Email', value:'hello@maisonfroment.com'},
+  {icon:'clock', label:'Hours', value:'Tue–Sun · 7:00 AM – 6:00 PM'},
+];
+
+/* ============================================================
+   RENDER
+   ============================================================ */
+function renderFeatures(){
+  document.getElementById('featureGrid').innerHTML = features.map((f,i)=>`
+    <div class="feature-card reveal" style="--i:${i}">
+      <div class="feature-icon">${icons[f.icon]}</div>
+      <h4>${f.title}</h4>
+      <p>${f.desc}</p>
+    </div>`).join('');
+}
+
+function renderCollection(){
+  document.getElementById('collectionRail').innerHTML = products.map((p,i)=>`
+    <div class="product-card reveal" style="--i:${i}" data-id="${i}">
+      <div class="product-art"><img src="${p.image}" alt="${p.name}" loading="lazy"></div>
+      <div class="product-info">
+        <div class="product-cat">${p.cat}</div>
+        <h3>${p.name}</h3>
+        <div class="product-row">
+          <span class="product-price">${p.price}</span>
+          <div class="product-arrow">${icons.arrowDiag}</div>
+        </div>
+      </div>
+    </div>`).join('');
+  document.querySelectorAll('.product-card').forEach(card=>{
+    card.addEventListener('click', ()=> openModal(parseInt(card.dataset.id)));
+  });
+}
+
+function openModal(id){
+  const p = products[id];
+  document.getElementById('modalBox').innerHTML = `
+    <div class="modal-art"><img src="${p.image}" alt="${p.name}"></div>
+    <div class="modal-body">
+      <button class="modal-close" id="modalCloseBtn">${icons.close}</button>
+      <div class="modal-cat">${p.cat}</div>
+      <h3>${p.name}</h3>
+      <p>${p.story}</p>
+      <div class="modal-sub">Tags</div>
+      <div class="modal-tags">${p.tags.map(t=>`<span>${t}</span>`).join('')}</div>
+      <div class="modal-sub">Ingredients</div>
+      <p style="margin-bottom:0;">${p.ingredients}</p>
+      <div class="modal-price-row">
+        <span class="modal-price">${p.price}</span>
+        <button class="btn btn-primary rippler">Order Now</button>
+      </div>
+    </div>`;
+  document.getElementById('modalOverlay').classList.add('open');
+  document.body.style.overflow='hidden';
+  document.getElementById('modalCloseBtn').addEventListener('click', closeModal);
+}
+function closeModal(){
+  document.getElementById('modalOverlay').classList.remove('open');
+  document.body.style.overflow='';
+}
+document.getElementById('modalOverlay').addEventListener('click', (e)=>{
+  if(e.target.id==='modalOverlay') closeModal();
+});
+document.addEventListener('keydown', (e)=>{ if(e.key==='Escape') closeModal(); });
+
+function renderGallery(){
+  document.getElementById('galleryGrid').innerHTML = galleryItems.map(g=>`
+    <div class="gallery-item ${g.cls} reveal-scale">
+      <img src="${g.image}" alt="${g.label}" loading="lazy">
+      <div class="gallery-overlay"><span>${g.label}</span></div>
+    </div>`).join('');
+}
+
+function renderTimeline(){
+  document.getElementById('timelineGrid').innerHTML = timeline.map((t,i)=>`
+    <div class="timeline-step reveal" style="--i:${i}" data-step="${i}">
+      <div class="timeline-num">0${i+1}</div>
+      <h4>${t.title}</h4>
+      <p>${t.desc}</p>
+    </div>`).join('');
+}
+
+function renderStats(){
+  document.getElementById('statsGrid').innerHTML = stats.map((s,i)=>`
+    <div class="reveal" style="--i:${i}">
+      <div class="stat-num"><span class="count" data-value="${s.value}" data-decimal="${!!s.decimal}">0</span><span class="gold">${s.suffix}</span></div>
+      <div class="stat-label">${s.label}</div>
+    </div>`).join('');
+}
+
+function renderTestimonials(){
+  document.getElementById('testiGrid').innerHTML = testimonials.map((t,i)=>`
+    <div class="testi-card reveal" style="--i:${i}">
+      <div class="testi-stars">${icons.star.repeat(5)}</div>
+      <p class="testi-quote">"${t.quote}"</p>
+      <div class="testi-person">
+        <div class="testi-avatar">${t.name.charAt(0)}</div>
+        <div>
+          <div class="testi-name">${t.name}</div>
+          <div class="testi-role">${t.role}</div>
+        </div>
+      </div>
+    </div>`).join('');
+}
+
+function renderExperience(){
+  document.getElementById('expGrid').innerHTML = experience.map((e,i)=>`
+    <div class="exp-card reveal" style="--i:${i}">
+      <div class="exp-icon">${icons[e.icon]}</div>
+      <h4>${e.title}</h4>
+      <p>${e.desc}</p>
+    </div>`).join('');
+}
+
+function renderContact(){
+  document.getElementById('contactList').innerHTML = contactInfo.map(c=>`
+    <div class="contact-item">
+      <div class="contact-icon">${icons[c.icon]}</div>
+      <div><h5>${c.label}</h5><p>${c.value}</p></div>
+    </div>`).join('');
+}
+
+function renderSocial(){
+  document.getElementById('socialRow').innerHTML = `
+    <a href="#" aria-label="Instagram">${icons.insta}</a>
+    <a href="#" aria-label="Pinterest">${icons.pinterest}</a>
+    <a href="#" aria-label="Email">${icons.mailIcon}</a>`;
+}
+
+renderFeatures(); renderCollection(); renderGallery(); renderTimeline();
+renderStats(); renderTestimonials(); renderExperience(); renderContact(); renderSocial();
+
+/* ============================================================
+   LOADER
+   ============================================================ */
+window.addEventListener('load', ()=>{
+  setTimeout(()=>{ document.getElementById('loader').classList.add('hide'); }, 900);
+});
+
+/* ============================================================
+   SCROLL PROGRESS
+   ============================================================ */
+const progressBar = document.getElementById('progress');
+function updateProgress(){
+  const h = document.documentElement;
+  const scrolled = (h.scrollTop) / (h.scrollHeight - h.clientHeight) * 100;
+  progressBar.style.width = scrolled + '%';
+}
+document.addEventListener('scroll', updateProgress);
+
+/* ============================================================
+   NAV
+   ============================================================ */
+const navEl = document.getElementById('nav');
+document.addEventListener('scroll', ()=>{
+  navEl.classList.toggle('scrolled', window.scrollY > 40);
+});
+const navToggle = document.getElementById('navToggle');
+const navLinks = document.getElementById('navLinks');
+navToggle.addEventListener('click', ()=>{
+  navToggle.classList.toggle('open');
+  navLinks.classList.toggle('open');
+});
+document.querySelectorAll('.nav-link').forEach(a=>{
+  a.addEventListener('click', ()=>{ navToggle.classList.remove('open'); navLinks.classList.remove('open'); });
+});
+
+const sections = document.querySelectorAll('section[id]');
+const navLinkEls = document.querySelectorAll('.nav-link');
+const navObserver = new IntersectionObserver((entries)=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      navLinkEls.forEach(l=>l.classList.remove('active'));
+      const match = document.querySelector(`.nav-link[href="#${entry.target.id}"]`);
+      if(match) match.classList.add('active');
+    }
+  });
+}, {rootMargin:'-45% 0px -45% 0px'});
+sections.forEach(s=>navObserver.observe(s));
+
+/* ============================================================
+   REVEAL ON SCROLL
+   ============================================================ */
+const revealObserver = new IntersectionObserver((entries)=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      entry.target.classList.add('in-view');
+      revealObserver.unobserve(entry.target);
+    }
+  });
+}, {threshold:.15});
+document.querySelectorAll('.reveal, .reveal-scale').forEach(el=>revealObserver.observe(el));
+
+/* ============================================================
+   COUNT UP
+   ============================================================ */
+const countObserver = new IntersectionObserver((entries)=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      const el = entry.target;
+      const target = parseFloat(el.dataset.value);
+      const isDecimal = el.dataset.decimal === 'true';
+      const dur = 1600;
+      const start = performance.now();
+      function tick(now){
+        const p = Math.min((now-start)/dur, 1);
+        const eased = 1 - Math.pow(1-p, 3);
+        const val = target * eased;
+        el.textContent = isDecimal ? val.toFixed(1) : Math.round(val);
+        if(p < 1) requestAnimationFrame(tick);
+        else el.textContent = isDecimal ? target.toFixed(1) : target;
+      }
+      requestAnimationFrame(tick);
+      countObserver.unobserve(el);
+    }
+  });
+}, {threshold:.4});
+document.querySelectorAll('.count').forEach(el=>countObserver.observe(el));
+
+/* ============================================================
+   TIMELINE DRAW + STEP ACTIVATION
+   ============================================================ */
+const timelineFg = document.getElementById('timelineFg');
+const timelineWrap = document.querySelector('.timeline-wrap');
+const timelineObserver = new IntersectionObserver((entries)=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      timelineFg.classList.add('drawn');
+      document.querySelectorAll('.timeline-step').forEach((step,i)=>{
+        setTimeout(()=>step.classList.add('active'), i*260 + 300);
+      });
+      timelineObserver.unobserve(entry.target);
+    }
+  });
+}, {threshold:.35});
+if(timelineWrap) timelineObserver.observe(timelineWrap);
+
+/* ============================================================
+   RIPPLE BUTTONS
+   ============================================================ */
+document.addEventListener('click', (e)=>{
+  const btn = e.target.closest('.btn');
+  if(!btn) return;
+  const rect = btn.getBoundingClientRect();
+  const ripple = document.createElement('span');
+  ripple.className = 'ripple';
+  const size = Math.max(rect.width, rect.height);
+  ripple.style.width = ripple.style.height = size+'px';
+  ripple.style.left = (e.clientX-rect.left-size/2)+'px';
+  ripple.style.top = (e.clientY-rect.top-size/2)+'px';
+  btn.appendChild(ripple);
+  setTimeout(()=>ripple.remove(), 700);
+});
+
+/* ============================================================
+   NEWSLETTER
+   ============================================================ */
+document.getElementById('newsForm').addEventListener('submit', (e)=>{
+  e.preventDefault();
+  const msg = document.getElementById('newsMsg');
+  msg.classList.add('show');
+  e.target.querySelector('input').value='';
+  setTimeout(()=>msg.classList.remove('show'), 4000);
+});
+
+/* ============================================================
+   HERO PARALLAX (desktop only, respects reduced motion)
+   ============================================================ */
+const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const heroArt = document.querySelector('.hero-art');
+if(heroArt && !prefersReduced && window.matchMedia('(min-width:900px)').matches){
+  document.querySelector('.hero').addEventListener('mousemove', (e)=>{
+    const x = (e.clientX/window.innerWidth - .5) * 14;
+    const y = (e.clientY/window.innerHeight - .5) * 14;
+    heroArt.style.transform = `translate(${x}px, ${y}px)`;
+  });
+}
+</script>
+</body>
+</html>
